@@ -1,0 +1,82 @@
+1-
+try:
+    nome = input("Digite um nome: ")
+    
+    # Tenta converter para string (já é string, mas garante)
+    nome_str = str(nome)
+    
+    print(f"Nome válido: {nome_str}")
+    
+except Exception as e:
+    print(f"Erro: Entrada inválida - {e}")
+
+2-
+try:
+    num1 = int(input("Primeiro número: "))
+    num2 = int(input("Segundo número: "))
+    resultado = num1 / num2
+    print(f"Resultado: {resultado}")
+
+except ValueError:
+    print("Erro: Digite apenas números inteiros!")
+
+except ZeroDivisionError:
+    print("Erro: Não é possível dividir por zero!")
+
+except Exception as e:
+    print(f"Erro inesperado: {e}")
+
+3- 
+def fatorial(n):
+    return 1 if n <= 1 else n * fatorial(n-1)
+
+lista = [0, 1, 5, "texto", -3, 7]
+
+for i, num in enumerate(lista):
+    try:
+        if not isinstance(num, int):
+            raise TypeError(f"Elemento {i} não é inteiro")
+        if num < 0:
+            raise ValueError(f"Elemento {i} é negativo")
+        print(f"fatorial({num}) = {fatorial(num)}")
+    except (TypeError, ValueError) as e:
+        print(f"Erro: {e}")
+
+4-
+def contar_arquivo_simples(nome_arquivo):
+    try:
+        if not os.path.exists(nome_arquivo):
+            print(f"Arquivo '{nome_arquivo}' não encontrado!")
+            return
+        
+        with open(nome_arquivo, 'r', encoding='utf-8') as file:
+            linhas = file.readlines()
+            total_linhas = len(linhas)
+            total_palavras = sum(len(linha.strip().split()) for linha in linhas)
+            
+            print(f"Linhas: {total_linhas}")
+            print(f"Palavras: {total_palavras}")
+            
+    except Exception as e:
+        print(f"Erro: {e}")
+
+if __name__ == "__main__":
+    # Executa o programa principal
+    main()
+5-
+def contar_arquivo_rapido(nome_arquivo):
+
+    try:
+        linhas, palavras = contar_palavras_linhas_arquivo(nome_arquivo)
+        if linhas is not None:
+            print(f"Arquivo: {nome_arquivo}")
+            print(f"Linhas: {linhas}, Palavras: {palavras}")
+        return linhas, palavras
+    except Exception as e:
+        print(f"Erro: {e}")
+        return None, None
+
+if __name__ == "__main__":
+    # Executa o programa principal
+    main()
+
